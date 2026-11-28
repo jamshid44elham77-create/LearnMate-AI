@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>LearnMate AI | Learning Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="premium.css">
+    
+<script src="questions.js" defer></script>
+<script src="script.js" defer></script>
+<script src="adaptive.js" defer></script>
+<script src="storage.js" defer></script>
+<script src="analytics.js" defer></script>
+<script src="ui.js" defer></script>
+<script src="assessment-ui.js" defer></script>
+<script src="roadmap-ui.js" defer></script>
+<script src="tutor-ui.js" defer></script>
+<script src="analytics-ui.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            LearnMate <span>AI</span>
+            <small>PERSONALIZED EDUCATION</small>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+
+            <button class="nav-btn active" data-page="dashboard">
+                ▦ Dashboard
+            </button>
+
+            <button class="nav-btn" data-page="assessment">
+                ☑ Assessment
+            </button>
+
+            <button class="nav-btn" data-page="roadmap">
+                ◈ Learning Roadmap
+            </button>
+
+            <button class="nav-btn" data-page="tutor">
+                ✦ AI Tutor
+            </button>
+
+            <button class="nav-btn" data-page="progress">
+                ▥ My Progress
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+        <p>LearnMate AI v8.1</p>
+
+<small id="storage-status">
+    Connecting to database...
+</small>
+            <small>IT FEST 2026</small>
+        </div>
+
+    </aside>
+
+    <!-- Main Application -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="muted">YOUR LEARNING WORKSPACE</p>
+                <h2 id="page-title">Dashboard</h2>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <strong>Student</strong>
+                    <small>Python Learner</small>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Dashboard -->
+
+        <section id="dashboard" class="page">
+
+            <div class="hero">
+
+               <div class="hero-label">
+    <span class="live-dot"></span>
+    AI-POWERED PERSONALIZED LEARNING
+</div>
+
+              <h1>
+    Your potential.<br>
+    <span class="gradient-text">Your learning journey.</span>
+</h1>
+
+                <p>
+                    Discover your strengths, overcome your
+                    challenges and master Python through a
+                    personalized learning journey.
+                </p>
+
+                <button class="primary" id="start-assessment">
+                    Start Assessment →
+                </button>
+
+            </div>
+
+<div class="dashboard-heading">
+    <div>
+        <h2>Learning overview</h2>
+        <p>Monitor your performance and learning activity.</p>
+    </div>
+
+    <span class="course-label">Python Programming</span>
+</div>
+            <div class="stats-grid">
+
+                <article class="card">
+                    <p>Latest Assessment</p>
+                    <h2 id="stat-score">—</h2>
+                    <small>Assessment score</small>
+                </article>
+
+                <article class="card">
+                    <p>Topics Passed</p>
+                    <h2 id="stat-mastered">0</h2>
+                   <small>Topics with at least 80% accuracy</small>
+                </article>
+
+                <article class="card">
+                    <p>Topics to Review</p>
+                    <h2 id="stat-weak">—</h2>
+                    <small>Areas for improvement</small>
+                </article>
+
+                <article class="card">
+                    <p>Assessments Taken</p>
+                    <h2 id="stat-attempts">0</h2>
+                    <small>Your learning activity</small>
+                </article>
+
+            </div>
+
+            <div class="card content-card">
+                <h2>Your Learning Overview</h2>
+                <p class="muted">
+                    Performance in your latest Python assessment
+                </p>
+
+                <div id="dashboard-topics"></div>
+            </div>
+
+        </section>
+
+        <!-- Assessment -->
+
+        <section id="assessment" class="page" hidden>
+
+            <div class="card content-card">
+
+              <p class="eyebrow">ADAPTIVE PYTHON ASSESSMENT</p>
+
+                <p id="quiz-progress" class="muted"></p>
+
+                <div class="progress-bar">
+                    <div id="quiz-fill"></div>
+                </div>
+
+                <h2 id="question"></h2>
+
+                <div id="answers"></div>
+
+                <p id="feedback" aria-live="polite"></p>
+
+                <button class="primary" id="next-btn" disabled>
+                    Next Question →
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Learning Roadmap -->
+
+        <section id="roadmap" class="page" hidden>
+
+            <div class="section-heading">
+
+                <p class="eyebrow">PERSONALIZED EDUCATION</p>
+
+                <h1>Your Learning Roadmap</h1>
+
+                <p class="muted">
+                    Recommended topics based on your
+                    assessment results.
+                </p>
+
+            </div>
+
+            <div id="roadmap-content"></div>
+
+        </section>
+
+        <!-- AI Tutor -->
+
+        <section id="tutor" class="page" hidden>
+
+            <div class="section-heading">
+
+                <p class="eyebrow">INTELLIGENT ASSISTANCE</p>
+
+                <h1>LearnMate Tutor</h1>
+
+                <p class="muted">
+                    Practice Python concepts with guided hints.
+                </p>
+
+            </div>
+
+            <div class="card chat-card">
+
+                <div class="chat-header">
+
+                    <div class="avatar">AI</div>
+
+                    <div>
+                        <strong>LearnMate Tutor</strong>
+                      <small>Gemma 3 · Personalized AI Tutor</small>
+                    </div>
+
+                </div>
+
+<div class="chat-toolbar">
+
+    <span class="ai-status">
+        <span class="status-dot"></span>
+        Local AI configured
+    </span>
+
+    <button id="clear-chat" class="clear-chat-btn">
+        New Conversation
+    </button>
+
+</div>
+
+
+                <div id="chat-messages">
+
+                    <div class="message bot">
+                        Hello! I'm your LearnMate tutor.
+                        Ask me about Python variables,
+                        loops, lists, conditions or functions.
+                    </div>
+
+                </div>
+
+                <form id="chat-form">
+
+                    <input
+                        id="chat-input"
+                        type="text"
+                        placeholder="Ask about Python..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button class="primary" type="submit">
+                        Send
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- Progress -->
+
+        <section id="progress" class="page" hidden>
+
+            <div class="section-heading">
+
+                <p class="eyebrow">LEARNING ANALYTICS</p>
+
+                <h1>Your Progress</h1>
+
+                <p class="muted">
+                    Track your assessment history and improvement.
+                </p>
+
+            </div>
+
+            
+<!-- VERSION 8.1 LEARNING ANALYTICS -->
+
+<div class="analytics-heading">
+    <h2>Learning Analytics</h2>
+    <p>Explore your assessment performance.</p>
+</div>
+
+<div class="analytics-grid">
+
+    <article class="card analytics-stat">
+        <p>Latest Score</p>
+        <h2 id="analytics-latest">—</h2>
+        <small>Most recent assessment</small>
+    </article>
+
+    <article class="card analytics-stat">
+        <p>Best Score</p>
+        <h2 id="analytics-best">—</h2>
+        <small>Highest recorded score</small>
+    </article>
+
+    <article class="card analytics-stat">
+        <p>Average Score</p>
+        <h2 id="analytics-average">—</h2>
+        <small>Across all assessments</small>
+    </article>
+
+    <article class="card analytics-stat">
+        <p>Assessments</p>
+        <h2 id="analytics-total">0</h2>
+        <small>Completed assessments</small>
+    </article>
+
+</div>
+
+<div class="card analytics-chart-card">
+    <h2>Assessment History Chart</h2>
+
+    <p class="muted">
+        Your last 10 assessment scores.
+        Scores from different difficulty levels
+        may not be directly comparable.
+    </p>
+
+    <div id="history-chart"></div>
+</div>
+
+<div class="card analytics-chart-card">
+    <h2>Topic Performance Chart</h2>
+
+    <p class="muted">
+        Accuracy by topic in your latest assessment.
+    </p>
+
+    <div id="topic-chart"></div>
+</div>
+
+
+<!-- VERSION 8.1 LEARNING ANALYTICS -->
+
+<div class="analytics-heading">
+    <h2>Learning Analytics</h2>
+    <p>Explore your assessment performance.</p>
+</div>
+
+<div class="analytics-grid">
+
+    <article class="card analytics-stat">
+        <p>Latest Score</p>
+        <h2 id="analytics-latest">—</h2>
+        <small>Most recent assessment</small>
+    </article>
+
+    <article class="card analytics-stat">
+        <p>Best Score</p>
+        <h2 id="analytics-best">—</h2>
+        <small>Highest recorded score</small>
+    </article>
+
+    <article class="card analytics-stat">
+        <p>Average Score</p>
+        <h2 id="analytics-average">—</h2>
+        <small>Across all assessments</small>
+    </article>
+
+    <article class="card analytics-stat">
+        <p>Assessments</p>
+        <h2 id="analytics-total">0</h2>
+        <small>Completed assessments</small>
+    </article>
+
+</div>
+
+<div class="card analytics-chart-card">
+    <h2>Assessment History Chart</h2>
+
+    <p class="muted">
+        Your last 10 assessment scores.
+        Scores from different difficulty levels
+        may not be directly comparable.
+    </p>
+
+    <div id="history-chart"></div>
+</div>
+
+<div class="card analytics-chart-card">
+    <h2>Topic Performance Chart</h2>
+
+    <p class="muted">
+        Accuracy by topic in your latest assessment.
+    </p>
+
+    <div id="topic-chart"></div>
+</div>
+
+<div class="card content-card">
+    <h2>Topic Performance</h2>
+
+    <div id="progress-topics"></div>
+</div>
+  
+  
+
+            <div class="card content-card">
+
+                <h2>Assessment History</h2>
+
+                <div id="history"></div>
+
+                <button class="secondary" id="reset-progress">
+                    Reset Progress
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 LearnMate AI · IT FEST 2026
+        </footer>
+
+    </main>
+
+</body>
+</html>
